@@ -7,6 +7,7 @@ Model, punkt kalibracji i miary pochodzą wprost z experiments/dg_core (nic nie 
 """
 from __future__ import annotations
 
+import importlib
 import sys
 import time
 from dataclasses import replace
@@ -16,7 +17,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'experiments'))
+_EXP_DIR = str(Path(__file__).resolve().parent / 'experiments')
+if _EXP_DIR not in sys.path:
+    sys.path.insert(0, _EXP_DIR)
+if sys.path_importer_cache.get(_EXP_DIR) is None:
+    sys.path_importer_cache.pop(_EXP_DIR, None)
+importlib.invalidate_caches()
 from dg_core import DGConfig, make_connectivity                                    # noqa: E402
 from dg_core.exvivo import (EXVIVO_BEST, K_GC_VREST76, correlated_trains, exvivo_config,   # noqa: E402
                             run_protocol_batched)
